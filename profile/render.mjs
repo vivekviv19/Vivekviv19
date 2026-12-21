@@ -164,7 +164,7 @@ const cardStart = (width, height, theme, css) =>
 const saveCard = async (name, themeName, svg) =>
   writeFile(resolve(cardDir, `${name}-${themeName}.svg`), svg);
 
-const facePixels = async () => {
+const avatarImage = async () => {
   const avatarPath = resolve(profileDir, config.avatar);
   const image = sharp(avatarPath);
   const metadata = await image.metadata();
@@ -181,30 +181,10 @@ const facePixels = async () => {
   const height = crop
     ? Math.max(1, Math.min(metadata.height - top, crop.height))
     : Math.round(metadata.height * 0.48);
-  const result = await image.extract({ left, top, width, height })
-    .resize(40, 40, { fit: 'fill' })
-    .removeAlpha()
-    .raw()
+  return image.extract({ left, top, width, height })
+    .resize(332, 402, { fit: 'cover', position: 'centre' })
+    .jpeg({ quality: 88 })
     .toBuffer();
-  return Array.from({ length: 40 * 40 }, (_, index) => {
-    const offset = index * 3;
-    return Math.round(result[offset] * 0.2126 + result[offset + 1] * 0.7152 + result[offset + 2] * 0.0722);
-  });
-};
-
-const faceColors = (theme) => {
-  const source = theme.squares.slice(1);
-  const rgb = source.map((hex) => hex.match(/[a-f\d]{2}/gi).map((part) => parseInt(part, 16)));
-  return Array.from({ length: 7 }, (_, index) => {
-    const position = index / 6 * (rgb.length - 1);
-    const low = Math.floor(position);
-    const high = Math.min(rgb.length - 1, low + 1);
-    const mix = position - low;
-    const color = rgb[low].map((value, channel) =>
-      Math.round(value + (rgb[high][channel] - value) * mix)
-    );
-    return `#${color.map((value) => value.toString(16).padStart(2, '0')).join('')}`;
-  });
 };
 
 const pixelGlyphs = {
@@ -258,38 +238,28 @@ const pixelName = (name, x, y, size, fill, total) => {
 
 const renderHeader = async (themeName) => {
   const theme = themes[themeName];
-  const avatar = await facePixels();
-  const facePalette = faceColors(theme);
-  if (themeName === 'dark') facePalette.reverse();
+  const avatar = (await avatarImage()).toString('base64');
   const chars = `${config.name}${config.role}${config.location}${config.status}ABCDEFGHIJKLMNOPQRSTUVWXYZ`;
   const css = commonCss(await fontStyle(chars));
   let svg = cardStart(1280, 420, theme, css);
-  svg += text('HELLO, I AM', 520, 67, 14, theme.secondary, 'letter-spacing="3"');
-  svg += '<g>';
-  for (let row = 0; row < 40; row += 1) {
-    for (let col = 0; col < 40; col += 1) {
-      const luminance = avatar[row * 40 + col];
-      const isBackground = luminance > 246;
-      const shade = Math.min(6, Math.floor(luminance / 247 * 7));
-      const fill = isBackground ? theme.squares[0] : facePalette[shade];
-      svg += square(34 + col * 9.9, 12 + row * 9.9, 8.1, fill, (row * 40 + col) / 1600 * 2.3, 2.4);
-    }
-  }
-  svg += '</g>';
+  svg += `<defs><clipPath id="avatar-crop"><rect x="48" y="9" width="332" height="402" rx="22"/></clipPath></defs>`;
+  svg += `<image x="48" y="9" width="332" height="402" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatar-crop)" href="data:image/jpeg;base64,${avatar}"/>`;
+  svg += `<rect x="48" y="9" width="332" height="402" rx="22" fill="none" stroke="${theme.border}" stroke-width="2"/>`;
+  svg += text('HELLO, I AM', 455, 67, 14, theme.secondary, 'letter-spacing="3"');
   for (let row = 0; row < 7; row += 1) {
     for (let col = 0; col < 52; col += 1) {
       const active = ((row * 13 + col * 7 + row * col) % 17) < 6;
       if (active) {
-        svg += square(520 + col * 10, 112 + row * 10, 7, theme.squares[(row + col) % theme.squares.length], (row * 52 + col) / 364 * 2.1, 2);
+        svg += square(455 + col * 10, 112 + row * 10, 7, theme.squares[(row + col) % theme.squares.length], (row * 52 + col) / 364 * 2.1, 2);
       }
     }
   }
-  svg += pixelName(config.name, 520, 112, 10, theme.text, { value: 0 });
-  svg += `<defs><linearGradient id="soft-sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${theme.card}" stop-opacity="0"/><stop offset=".5" stop-color="${theme.text}" stop-opacity=".55"/><stop offset="1" stop-color="${theme.card}" stop-opacity="0"/></linearGradient></defs><rect class="sweep" x="520" y="106" width="520" height="82" fill="url(#soft-sweep)"/>`;
-  svg += text(config.role, 520, 238, 20, theme.text);
-  svg += text(config.location, 520, 277, 16, theme.secondary);
-  svg += text(config.status.toUpperCase(), 520, 350, 13, theme.text, 'letter-spacing="2"');
-  svg += `<rect x="520" y="372" width="160" height="4" rx="2" fill="${theme.squares[3]}"/>`;
+  svg += pixelName(config.name, 455, 112, 10, theme.text, { value: 0 });
+  svg += `<defs><linearGradient id="soft-sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${theme.card}" stop-opacity="0"/><stop offset=".5" stop-color="${theme.text}" stop-opacity=".55"/><stop offset="1" stop-color="${theme.card}" stop-opacity="0"/></linearGradient></defs><rect class="sweep" x="455" y="106" width="520" height="82" fill="url(#soft-sweep)"/>`;
+  svg += text(config.role, 455, 238, 20, theme.text);
+  svg += text(config.location, 455, 277, 16, theme.secondary);
+  svg += text(config.status.toUpperCase(), 455, 350, 13, theme.text, 'letter-spacing="2"');
+  svg += `<rect x="455" y="372" width="160" height="4" rx="2" fill="${theme.squares[3]}"/>`;
   return saveCard('header', themeName, `${svg}</svg>`);
 };
 
