@@ -38,12 +38,9 @@
     "CSS3",
     "React.js",
     "Tailwind CSS",
-    "FastAPI",
     "Node.js",
     "MySQL",
     "MongoDB",
-    "TensorFlow",
-    "OpenCV",
     "AWS",
     "Git & GitHub"
   ],
@@ -53,14 +50,14 @@
       "url": "https://github.com/vivekviv19/nexora",
       "description": "An on-premise agentic AI platform using open-weight multimodal LLMs for secure industrial intelligence and predictive maintenance.",
       "language": "Python",
-      "tags": ["FastAPI", "React", "RAG"]
+      "tags": ["Agentic AI", "React", "RAG"]
     },
     {
       "name": "AI Smart Quality Inspection",
       "url": "https://github.com/vivekviv19/viveksportfolio",
       "description": "A computer vision system concept for detecting manufacturing defects and generating automated quality inspection reports.",
       "language": "Python",
-      "tags": ["TensorFlow", "OpenCV", "CNN"]
+      "tags": ["Computer Vision", "Inspection", "AI"]
     },
     {
       "name": "Developer Portfolio",

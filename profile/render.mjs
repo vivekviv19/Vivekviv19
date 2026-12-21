@@ -187,55 +187,6 @@ const avatarImage = async () => {
     .toBuffer();
 };
 
-const pixelGlyphs = {
-  'A': ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
-  'B': ['11110', '10001', '10001', '11110', '10001', '10001', '11110'],
-  'C': ['01111', '10000', '10000', '10000', '10000', '10000', '01111'],
-  'D': ['11110', '10001', '10001', '10001', '10001', '10001', '11110'],
-  'E': ['11111', '10000', '10000', '11110', '10000', '10000', '11111'],
-  'F': ['11111', '10000', '10000', '11110', '10000', '10000', '10000'],
-  'G': ['01111', '10000', '10000', '10111', '10001', '10001', '01111'],
-  'H': ['10001', '10001', '10001', '11111', '10001', '10001', '10001'],
-  'I': ['11111', '00100', '00100', '00100', '00100', '00100', '11111'],
-  'J': ['00111', '00010', '00010', '00010', '10010', '10010', '01100'],
-  'K': ['10001', '10010', '10100', '11000', '10100', '10010', '10001'],
-  'L': ['10000', '10000', '10000', '10000', '10000', '10000', '11111'],
-  'M': ['10001', '11011', '10101', '10101', '10001', '10001', '10001'],
-  'N': ['10001', '11001', '10101', '10011', '10001', '10001', '10001'],
-  'O': ['01110', '10001', '10001', '10001', '10001', '10001', '01110'],
-  'P': ['11110', '10001', '10001', '11110', '10000', '10000', '10000'],
-  'Q': ['01110', '10001', '10001', '10001', '10101', '10010', '01101'],
-  'R': ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
-  'S': ['01111', '10000', '10000', '01110', '00001', '00001', '11110'],
-  'T': ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
-  'U': ['10001', '10001', '10001', '10001', '10001', '10001', '01110'],
-  'V': ['10001', '10001', '10001', '10001', '10001', '01010', '00100'],
-  'W': ['10001', '10001', '10001', '10101', '10101', '10101', '01010'],
-  'X': ['10001', '10001', '01010', '00100', '01010', '10001', '10001'],
-  'Y': ['10001', '10001', '01010', '00100', '00100', '00100', '00100'],
-  'Z': ['11111', '00001', '00010', '00100', '01000', '10000', '11111'],
-  '.': ['00000', '00000', '00000', '00000', '00000', '00110', '00110'],
-  '-': ['00000', '00000', '00000', '11111', '00000', '00000', '00000'],
-  ' ': ['000', '000', '000', '000', '000', '000', '000']
-};
-
-const pixelName = (name, x, y, size, fill, total) => {
-  let markup = '';
-  let column = 0;
-  for (const char of name.toUpperCase()) {
-    const glyph = pixelGlyphs[char] ?? pixelGlyphs[' '];
-    for (let row = 0; row < glyph.length; row += 1) {
-      for (let col = 0; col < glyph[row].length; col += 1) {
-        if (glyph[row][col] !== '1') continue;
-        const index = total.value++;
-        markup += square(x + (column + col) * size, y + row * size, size - 2, fill, index / 60 * 3, 2);
-      }
-    }
-    column += glyph[0].length + 1;
-  }
-  return markup;
-};
-
 const renderHeader = async (themeName) => {
   const theme = themes[themeName];
   const avatar = (await avatarImage()).toString('base64');
@@ -246,16 +197,7 @@ const renderHeader = async (themeName) => {
   svg += `<image x="48" y="9" width="332" height="402" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatar-crop)" href="data:image/jpeg;base64,${avatar}"/>`;
   svg += `<rect x="48" y="9" width="332" height="402" rx="22" fill="none" stroke="${theme.border}" stroke-width="2"/>`;
   svg += text('HELLO, I AM', 455, 67, 14, theme.secondary, 'letter-spacing="3"');
-  for (let row = 0; row < 7; row += 1) {
-    for (let col = 0; col < 52; col += 1) {
-      const active = ((row * 13 + col * 7 + row * col) % 17) < 6;
-      if (active) {
-        svg += square(455 + col * 10, 112 + row * 10, 7, theme.squares[(row + col) % theme.squares.length], (row * 52 + col) / 364 * 2.1, 2);
-      }
-    }
-  }
-  svg += pixelName(config.name, 455, 112, 10, theme.text, { value: 0 });
-  svg += `<defs><linearGradient id="soft-sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${theme.card}" stop-opacity="0"/><stop offset=".5" stop-color="${theme.text}" stop-opacity=".55"/><stop offset="1" stop-color="${theme.card}" stop-opacity="0"/></linearGradient></defs><rect class="sweep" x="455" y="106" width="520" height="82" fill="url(#soft-sweep)"/>`;
+  svg += text(config.name, 455, 158, 60, theme.text);
   svg += text(config.role, 455, 238, 20, theme.text);
   svg += text(config.location, 455, 277, 16, theme.secondary);
   svg += text(config.status.toUpperCase(), 455, 350, 13, theme.text, 'letter-spacing="2"');
