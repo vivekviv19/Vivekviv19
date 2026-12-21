@@ -1,0 +1,112 @@
+{
+  "username": "vivekviv19",
+  "name": "Vivek S.",
+  "role": "AI-Powered Full Stack Developer",
+  "location": "Coimbatore, Tamil Nadu, India",
+  "status": "Open to Opportunities",
+  "avatar": "../Gemini_Generated_Image.png",
+  "about": [
+    {
+      "date": "2026-12-10",
+      "message": "Pursuing my 3rd year of B.E. Computer Science and Engineering, focused on industry-ready development skills."
+    },
+    {
+      "date": "2026-09-11",
+      "message": "Developing Nexora, a sovereign on-premise agentic AI workbench for confidential industrial applications."
+    },
+    {
+      "date": "2026-07-15",
+      "message": "Expanding my expertise in AI-powered full-stack development, Python programming, and cloud technologies."
+    },
+    {
+      "date": "2024-07-01",
+      "message": "Started my Computer Science and Engineering journey, exploring programming, web development, and emerging technologies."
+    }
+  ],
+  "stack": [
+    "Python",
+    "Java",
+    "C++",
+    "JavaScript",
+    "HTML5",
+    "CSS3",
+    "React.js",
+    "Tailwind CSS",
+    "FastAPI",
+    "Node.js",
+    "MySQL",
+    "MongoDB",
+    "TensorFlow",
+    "OpenCV",
+    "AWS",
+    "Git & GitHub"
+  ],
+  "projects": [
+    {
+      "name": "Nexora",
+      "url": "https://github.com/vivekviv19/nexora",
+      "description": "An on-premise agentic AI platform using open-weight multimodal LLMs for secure industrial intelligence and predictive maintenance.",
+      "language": "Python",
+      "tags": ["FastAPI", "React", "RAG"]
+    },
+    {
+      "name": "AI Smart Quality Inspection",
+      "url": "https://github.com/vivekviv19/viveksportfolio",
+      "description": "A computer vision system concept for detecting manufacturing defects and generating automated quality inspection reports.",
+      "language": "Python",
+      "tags": ["TensorFlow", "OpenCV", "CNN"]
+    },
+    {
+      "name": "Developer Portfolio",
+      "url": "https://github.com/vivekviv19",
+      "description": "A responsive portfolio concept to showcase technical skills, projects, achievements, and my professional journey.",
+      "language": "JavaScript",
+      "tags": ["Frontend", "Responsive UI", "Animations"]
+    },
+    {
+      "name": "Cloud Computing Applications",
+      "url": "https://github.com/vivekviv19",
+      "description": "Cloud-focused application work exploring infrastructure, deployment, and scalable hosting.",
+      "language": "Python",
+      "tags": ["AWS", "Cloud", "Deployment"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/viv__ek___19/",
+      "icon": "instagram"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/vivekviv19",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/vivek-s-0a7860335/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:novavivek05@gmail.com",
+      "icon": "mail"
+    }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
