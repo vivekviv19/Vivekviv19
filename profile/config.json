@@ -4,7 +4,13 @@
   "role": "AI-Powered Full Stack Developer",
   "location": "Coimbatore, Tamil Nadu, India",
   "status": "Open to Opportunities",
-  "avatar": "../Gemini_Generated_Image.png",
+  "avatar": "../attached-photo.png",
+  "avatarCrop": {
+    "left": 300,
+    "top": 430,
+    "width": 430,
+    "height": 520
+  },
   "about": [
     {
       "date": "2026-12-10",

@@ -168,10 +168,19 @@ const facePixels = async () => {
   const avatarPath = resolve(profileDir, config.avatar);
   const image = sharp(avatarPath);
   const metadata = await image.metadata();
-  const left = Math.round(metadata.width * 0.28);
-  const top = Math.round(metadata.height * 0.22);
-  const width = Math.round(metadata.width * 0.44);
-  const height = Math.round(metadata.height * 0.48);
+  const crop = config.avatarCrop;
+  const left = crop
+    ? Math.max(0, Math.min(metadata.width - 1, crop.left))
+    : Math.round(metadata.width * 0.28);
+  const top = crop
+    ? Math.max(0, Math.min(metadata.height - 1, crop.top))
+    : Math.round(metadata.height * 0.22);
+  const width = crop
+    ? Math.max(1, Math.min(metadata.width - left, crop.width))
+    : Math.round(metadata.width * 0.44);
+  const height = crop
+    ? Math.max(1, Math.min(metadata.height - top, crop.height))
+    : Math.round(metadata.height * 0.48);
   const result = await image.extract({ left, top, width, height })
     .resize(40, 40, { fit: 'fill' })
     .removeAlpha()
