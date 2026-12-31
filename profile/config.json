@@ -4,12 +4,12 @@
   "role": "AI-Powered Full Stack Developer",
   "location": "Coimbatore, Tamil Nadu, India",
   "status": "Open to Opportunities",
-  "avatar": "../attached-photo.png",
+  "avatar": "../avatar.jpg",
   "avatarCrop": {
-    "left": 300,
-    "top": 430,
-    "width": 430,
-    "height": 520
+    "left": 200,
+    "top": 80,
+    "width": 1200,
+    "height": 1440
   },
   "about": [
     {
